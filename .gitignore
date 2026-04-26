@@ -1,0 +1,10 @@
+# Dados processados e temporários
+data/processed/
+*.tmp
+
+# Arquivos de ambiente/editor
+.env
+.vscode/
+.idea/
+__pycache__/
+*.pyc
