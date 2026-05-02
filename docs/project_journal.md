@@ -70,3 +70,40 @@ O objetivo é documentar decisões, mudanças de estrutura, aprendizados e marco
     - Datas no formato ISO (`date`).
     - Duração em minutos numéricos (`duration_min`).
     - Colunas renomeadas para inglês e organizadas em uma estrutura mais limpa para análise.
+
+
+### [2026-04-26] – Criação do repositório no GitHub e primeiro commit
+
+- Criei o repositório público `base-aerobica` no GitHub com licença MIT.
+- Configurei o repositório local para usar a branch principal `main` em vez de `master`.
+- Realizei o primeiro commit com:
+  - Estrutura inicial de pastas do projeto.
+  - Arquivo `.gitignore` para ignorar arquivos temporários e de ambiente.
+  - Script `src/process_raw_trainings.py` responsável pelo processamento dos dados brutos.
+- Fiz o push do repositório local para o remoto na branch `main`.
+- Configurei o acesso ao GitHub via HTTPS utilizando um Personal Access Token (PAT) para autenticar o comando `git push`.
+
+### [2026-05-02] – Geração das primeiras visualizações dos treinos
+
+- **Criação de script para gráficos**
+  - Criei o arquivo `src/plot_trainings.py` para gerar visualizações a partir do dataset processado `data/processed/trainings_2026_clean.csv`.
+  - Mantive o mesmo padrão de organização do `process_raw_trainings.py`:
+    - Função `get_project_root()` para trabalhar com caminhos relativos.
+    - Funções separadas por responsabilidade (carregar dados, garantir diretório de saída, gerar cada gráfico).
+    - Docstrings em português explicando o objetivo de cada função.
+
+- **Leitura dos dados e preparação**
+  - Implementei a função `load_processed_data()` para ler o CSV processado e garantir que a coluna `date` seja interpretada como `datetime`.
+  - Criei a função `ensure_output_dir()` para criar (se necessário) o diretório `reports/figures`, onde os arquivos de imagem são salvos.
+
+- **Gráficos gerados**
+  - `distance_over_time.png`:
+    - Gráfico de linha mostrando a distância (`distance_km`) por treino ao longo do tempo.
+  - `duration_over_time.png`:
+    - Gráfico de linha mostrando a duração (`duration_min`) por treino ao longo do tempo.
+  - `avg_hr_by_workout_type.png`:
+    - Boxplot comparando a frequência cardíaca média (`avg_hr_bpm`) entre os tipos de treino (`corrida` e `caminhada`).
+
+- **Execução**
+  - Executei o script com `python src/plot_trainings.py`.
+  - O script rodou sem erros e os arquivos de imagem foram gerados com sucesso em `reports/figures/`.
